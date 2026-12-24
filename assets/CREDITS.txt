@@ -1,0 +1,12 @@
+ZAY - BEYOND DIMENSIONS : where everything in this folder comes from
+
+art/     Original artwork, generated for this project with Stable Diffusion XL 1.0
+         (CreativeML Open RAIL++-M licence), then cut out, layered and retouched.
+         No real person, brand or existing character is meant.
+audio/   still-water.mp3 : original piece, composed in code for this project.
+         To use your own, replace the file and keep the name.
+fonts/   Jura, Big Shoulders Stencil, Reggae One, Grenze Gotisch, Megrim and
+         Fanwood Text, all under the SIL Open Font License. Licences alongside.
+
+Everything else (the metal lettering, the singularity, the moon, the tree, the
+water, all effects) is drawn live by script.js.
