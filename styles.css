@@ -1,0 +1,308 @@
+/* ==========================================================================
+   ZAY — BEYOND DIMENSIONS   styles.css
+   1 tokens  2 base  3 stage + interface  4 loader  5 cursor
+   6 Mode C, atmospheric composition  7 small frames  8 reduced motion
+   ========================================================================== */
+
+/* 1 ---- tokens ---------------------------------------------------------- */
+@font-face{font-family:"Jura Zay";src:url("./assets/fonts/jura-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Stencil Zay";src:url("./assets/fonts/big-shoulders-stencil-600.woff2") format("woff2");font-weight:600;font-display:swap}
+/* One display face per dimension. A browser only downloads a face when its text
+   first appears, so none of these four delay the opening. */
+@font-face{font-family:"Reggae Zay";src:url("./assets/fonts/reggae-one-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Grenze Zay";src:url("./assets/fonts/grenze-gotisch-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Megrim Zay";src:url("./assets/fonts/megrim-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fanwood Zay";src:url("./assets/fonts/fanwood-text-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --black:#030305; --obsidian:#080810; --midnight:#080d20; --violet:#240844;
+  --electric:#8b35ff; --cyan:#35e8ff; --crimson:#a30728; --silver:#e9ebf4;
+  --ash:#b4b8cc;
+  --read:0 0 3px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.75);   /* a dark breath behind small text, never a box */
+  --accent:#b9a2ff;                         /* swapped per dimension by script.js */
+  --voice:"Jura Zay","Avenir Next Condensed","Segoe UI",system-ui,sans-serif;
+  --stencil:"Stencil Zay","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --inset:clamp(18px,5vmin,54px);           /* keeps controls clear of platform overlays */
+  --out:cubic-bezier(.16,1,.3,1);
+  --ink:#ffe3c2; --chars:13;                 /* title colour and length of the current dimension */
+  /* Lettering box. script.js overwrites these with the exact canvas layout. */
+  --nw:min(54vw,103vh); --nx:calc(50vw - var(--nw)*.484); --ny:calc(45vh - var(--nw)*.161);
+}
+@media (orientation:portrait){:root{--nw:min(86vw,103vh)}}
+
+/* 2 ---- base ------------------------------------------------------------ */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--black);color:var(--silver);scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{width:0;height:0}
+body{margin:0;min-height:100%;font:400 1rem/1.5 var(--voice);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer}
+[hidden]{display:none!important}
+.defs{position:absolute}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.runway{height:100vh;pointer-events:none}
+.word-box{position:absolute;left:var(--nx);top:var(--ny);width:var(--nw);height:calc(var(--nw)*.48387);overflow:visible}
+
+/* 3 ---- stage and interface --------------------------------------------- */
+.stage{position:fixed;inset:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage canvas{position:absolute;left:0;top:0;display:block}
+.name-gate{position:absolute;left:var(--nx);top:calc(var(--ny) - var(--nw)*.03);width:var(--nw);height:calc(var(--nw)*.53);touch-action:pan-y;outline:0}
+.name-gate::before,.name-gate::after{content:"";position:absolute;inset:-14px -22px;pointer-events:none;opacity:0;transition:opacity .4s,inset .6s var(--out);
+  background:linear-gradient(var(--accent),var(--accent)) 0 0/22px 1px,linear-gradient(var(--accent),var(--accent)) 0 0/1px 22px;background-repeat:no-repeat}
+.name-gate::after{transform:rotate(180deg)}
+.name-gate:focus-visible::before,.name-gate:focus-visible::after{opacity:1;inset:-26px -34px}
+
+.invite{position:absolute;left:0;right:0;bottom:calc(var(--inset) + 2.2vh);margin:0;text-align:center;pointer-events:none;
+  font-weight:480;font-size:clamp(1rem,.88rem + .42vw,1.7rem);color:#d5d8e6;text-shadow:var(--read);
+  opacity:0;transition:opacity 1.6s,color .8s,transform 1.4s var(--out)}
+.invite.on{opacity:.96}
+.invite.near{color:#fff;opacity:1}
+.invite.gone{opacity:0;transform:translateY(12px);transition-duration:.5s}
+.fall{display:block;position:relative;width:1px;height:clamp(18px,4.4vh,44px);margin:.9em auto 0;background:rgba(233,235,244,.13);overflow:hidden}
+.fall::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:linear-gradient(transparent,var(--silver));animation:fall 3.4s cubic-bezier(.6,0,.3,1) infinite}
+.fall b{position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:top}
+@keyframes fall{0%{transform:translateY(0)}70%,100%{transform:translateY(360%)}}
+
+.arrival{position:absolute;left:var(--inset);bottom:var(--inset);max-width:min(34rem,calc(100% - 2*var(--inset)));pointer-events:none;text-shadow:0 0 22px rgba(2,7,9,.9)}
+.arrival h2{margin:0;font-family:var(--stencil);font-weight:600;text-transform:uppercase;line-height:.84;font-size:clamp(2.5rem,min(8.2vw,14vh),7.6rem);letter-spacing:-.005em;color:var(--ink)}
+.arrival-no{display:block;font-size:max(.3em,.75rem);line-height:1.2;color:var(--accent);opacity:0;transition:opacity .8s .1s}
+.arrival-name{display:block;white-space:nowrap}
+/* Each dimension speaks in its own voice. --chars keeps long names inside narrow frames. */
+[data-dim=anime] .arrival h2,[data-dim=fallen] .arrival h2,[data-dim=fractured] .arrival h2,[data-dim=soul] .arrival h2{text-transform:none;font-weight:400;letter-spacing:0;line-height:.98}
+[data-dim=anime] .arrival h2{font-family:"Reggae Zay","Hiragino Mincho ProN",serif;font-size:clamp(1.3rem,min(4.6vw,9.4vh,calc((100vw - 2*var(--inset) - 56px)/(var(--chars)*.56))),4.5rem)}
+[data-dim=fallen] .arrival h2{font-family:"Grenze Zay","UnifrakturCook",serif;font-weight:700;font-size:clamp(1.7rem,min(6.6vw,13vh,calc((100vw - 2*var(--inset) - 56px)/(var(--chars)*.42))),6.4rem)}
+[data-dim=fractured] .arrival h2{font-family:"Megrim Zay","Futura",sans-serif;-webkit-text-stroke:.022em currentColor;font-size:clamp(1.3rem,min(4.9vw,9.8vh,calc((100vw - 2*var(--inset) - 56px)/(var(--chars)*.6))),4.9rem)}
+[data-dim=soul] .arrival h2{font-family:"Fanwood Zay",Georgia,serif;font-style:italic;font-size:clamp(1.8rem,min(6vw,12vh,calc((100vw - 2*var(--inset) - 56px)/(var(--chars)*.42))),5.8rem)}
+[data-dim=soul] .arrival p{max-width:none;font-family:"Fanwood Zay",Georgia,serif;font-style:italic;font-size:clamp(1.1rem,1rem + .5vw,1.8rem)}
+[data-dim=forbidden] .arrival h2{font-size:clamp(1.8rem,min(7vw,13vh,calc((100vw - 2*var(--inset) - 56px)/(var(--chars)*.44))),6.4rem)}
+.arrival p{margin:.9em 0 1.3em;font-size:clamp(.9rem,.8rem + .4vw,1.45rem);color:#e8ecf0;font-weight:450;text-shadow:var(--read);max-width:32ch;text-wrap:balance;opacity:0;transform:translateY(10px);transition:opacity 1s .5s,transform 1.2s .5s var(--out)}
+.arrival-acts{display:flex;flex-wrap:wrap;gap:.6rem 2rem;opacity:0;transition:opacity 1s .9s}
+.arrival.on .arrival-no,.arrival.on p,.arrival.on .arrival-acts{opacity:1;transform:none}
+.arrival.on .arrival-acts button{pointer-events:auto}
+/* "Return" underlines right-to-left, like time running back; "Fall again" drops downward. */
+.arrival-acts button{position:relative;padding:.72rem 0;min-height:44px;font-weight:600;font-size:clamp(1rem,.94rem + .24vw,1.5rem);color:var(--ink);text-shadow:var(--read);transition:color .3s}
+.arrival-acts button::after{content:"";position:absolute;left:0;right:0;bottom:.5rem;height:1px;background:currentColor;opacity:.6;transition:transform .7s var(--out),opacity .3s}
+#btnReturn::after{transform-origin:left}
+#btnReturn:hover::after{animation:rewind .8s var(--out)}
+@keyframes rewind{0%{transform:scaleX(1)}45%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(0);transform-origin:right}100%{transform:scaleX(1);transform-origin:right}}
+#btnReplay:hover::after{transform:translateY(6px);opacity:1}
+#btnNext::after{transform-origin:right}
+#btnNext:hover::after{animation:onward .8s var(--out)}
+@keyframes onward{0%{transform:scaleX(1)}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.arrival-acts button:active{color:#fff}
+.arrival-acts button:hover{color:#fff}
+
+.skip{position:absolute;right:var(--inset);bottom:var(--inset);min-height:44px;padding:.7rem 0 .7rem 3.2rem;font-weight:560;font-size:clamp(1rem,.94rem + .2vw,1.4rem);color:#fff;opacity:.92;transition:opacity .3s,padding .6s var(--out);text-shadow:var(--read)}
+.skip::before{content:"";position:absolute;left:0;top:50%;width:2.4rem;height:1px;background:currentColor;transform-origin:left;transition:transform .6s var(--out)}
+.skip:hover,.skip:focus-visible{opacity:1}
+.skip:hover::before{transform:scaleX(1.22)}
+.skip:active::before{transform:scaleX(0)}
+
+/* The instrument. It sits on one line of light and never on a panel. */
+.orbit{position:absolute;right:calc(var(--inset) + 10px);top:20%;width:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s;pointer-events:none}
+.orbit.on{opacity:1;visibility:visible;transition:opacity 1.2s .2s}
+.orbit.on.quiet{opacity:.42;transition-delay:0s}
+.orbit.on.quiet:hover,.orbit.on.quiet:focus-within{opacity:1}
+.orbit-arc{position:absolute;left:0;top:0;width:1px;height:100%;overflow:visible;fill:none}
+.orbit-arc path{stroke:rgba(233,235,244,.26);stroke-width:1}
+.orbit-arc .lit{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .8s}
+.orbit-bead{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(4,4,8,.6),0 0 10px 2px var(--accent);will-change:transform}
+.orbit ol{list-style:none;margin:0;padding:0}
+.orbit li{position:absolute;left:0;top:0}
+.orbit button{position:absolute;right:-22px;top:calc(var(--gap)*-.5);height:var(--gap);min-height:24px;width:44px;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;color:#c9cddd;outline-offset:-2px}
+.orbit.on button{pointer-events:auto}
+.orbit button svg{flex:none;width:clamp(24px,2.3vmin,32px);height:clamp(24px,2.3vmin,32px);margin-right:calc(22px - clamp(24px,2.3vmin,32px)/2);overflow:visible;fill:rgba(4,4,8,.72);stroke:currentColor;stroke-width:1.15;stroke-linejoin:round;transition:transform .6s var(--out),stroke .3s;filter:drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(0,0,0,.55))}
+.orbit li::before{content:"";position:absolute;left:-26px;top:-24px;width:48px;height:48px;background:radial-gradient(closest-side,rgba(4,4,8,.5),rgba(4,4,8,.26) 50%,transparent)}
+.orbit button:hover svg,.orbit button:focus-visible svg{transform:translateX(-7px) scale(1.25);stroke:var(--own)}
+.orbit button[aria-current] svg{transform:translateX(-13px) scale(1.18);stroke:#fff}
+.orbit span{position:absolute;right:50px;top:50%;white-space:nowrap;font-weight:560;font-size:clamp(.94rem,.88rem + .2vw,1.25rem);color:#fff;text-shadow:var(--read);opacity:0;transform:translate(14px,-50%);clip-path:inset(-20% 0 -20% 100%);transition:opacity .25s,transform .5s var(--out),clip-path .5s var(--out);pointer-events:none}
+.orbit button:hover span,.orbit button:focus-visible span,.orbit.open span{opacity:1;transform:translate(0,-50%);clip-path:inset(-20% -10% -20% -10%)}
+.orbit.open::before{content:"";position:absolute;right:-60px;top:-130px;bottom:-130px;width:min(480px,110vw);background:radial-gradient(100% 50% at 100% 50%,rgba(4,4,8,.92) 52%,transparent);pointer-events:none}
+
+.settings{position:absolute;z-index:2;right:var(--inset);top:var(--inset);display:flex;flex-direction:column;align-items:flex-end;opacity:0;transition:opacity .9s;pointer-events:none}
+.settings.on{opacity:1}
+.settings.on .settings-bar,.settings.on .settings-panel{pointer-events:auto}
+.settings-bar{display:flex;gap:1.5rem}
+.settings-toggle{min-height:44px;padding:0 0 0 1rem;font-size:clamp(.94rem,.86rem + .2vw,1.3rem);font-weight:480;color:#d5d8e6;opacity:.94;text-shadow:var(--read);transition:opacity .3s,color .3s}
+.settings-toggle:hover,.settings-toggle[aria-expanded=true]{opacity:1;color:var(--silver)}
+.settings-panel{width:min(19rem,calc(100vw - 2*var(--inset)));max-height:calc(100vh - 2*var(--inset) - 44px);overflow:auto;padding:1.1rem 1.2rem 1rem;background:rgba(4,4,8,.93);border-right:1px solid var(--accent);animation:unseal .6s var(--out)}
+@keyframes unseal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.settings fieldset{border:0;margin:0 0 .9rem;padding:0}
+.settings legend{padding:0;font-size:.86rem;color:var(--ash)}
+.settings [data-group]{display:flex;flex-wrap:wrap;gap:0 1.05rem}
+.settings label{position:relative;display:inline-flex;align-items:center;min-height:38px;font-size:1rem;color:var(--ash);cursor:pointer;transition:color .2s}
+.settings label:hover{color:var(--silver)}
+.settings input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.settings label span{border-bottom:1px solid transparent}
+.settings input:checked+span{color:var(--silver);border-color:var(--accent)}
+.settings input:focus-visible+span{outline:1px solid var(--accent);outline-offset:5px}
+.settings-read{margin:.2rem 0 0;font-size:.84rem;line-height:1.45;color:var(--ash)}
+
+/* music, everywhere: four strands that only move while something is playing */
+.sound{display:flex;align-items:center;gap:.6rem;min-height:44px;font-size:clamp(.94rem,.86rem + .2vw,1.3rem);font-weight:480;color:#d5d8e6;text-shadow:var(--read);transition:color .3s}
+.sound:hover,.sound.playing{color:var(--silver)}
+.sound i{display:flex;align-items:center;gap:3px;height:16px}
+.sound b{width:1.5px;height:100%;background:currentColor;transform:scaleY(.2);transition:transform .6s var(--out),background .6s;box-shadow:0 0 4px rgba(0,0,0,.8)}
+.sound:hover b:nth-child(odd){transform:scaleY(.5)}
+.sound.playing b{background:var(--accent);animation:strand 1.7s ease-in-out infinite alternate}
+.sound.playing b:nth-child(2){animation-duration:1.1s;animation-delay:-.6s}.sound.playing b:nth-child(3){animation-duration:2.1s;animation-delay:-1.2s}.sound.playing b:nth-child(4){animation-duration:1.4s;animation-delay:-.3s}
+@keyframes strand{0%{transform:scaleY(.18)}50%{transform:scaleY(1)}100%{transform:scaleY(.42)}}
+[data-dim=soul] .arrival.on~.settings .sound{display:none}
+
+/* the player beside the lake: a hairline with the shape of the piece */
+.player{display:flex;align-items:center;gap:1rem;margin:0 0 1.1rem;color:#f0f3ff;opacity:0;transform:translateY(8px);transition:opacity 1.2s .8s,transform 1.4s .8s var(--out)}
+.arrival.on .player{opacity:1;transform:none}
+.arrival.on .player>*{pointer-events:auto}
+.player svg{display:block;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.play{width:46px;height:46px;flex:none}
+.play svg{width:46px;height:46px;transition:transform .7s var(--out);filter:drop-shadow(0 0 8px rgba(5,8,18,.9))}
+.play circle{stroke-width:.7;opacity:.8}
+.play:hover svg{transform:scale(1.09)}.play:active svg{transform:scale(.94)}
+.play .go{fill:currentColor;transition:opacity .3s,transform .5s var(--out);transform-origin:12px 12px}
+.play .wait{stroke-width:1.7;opacity:0;transform:scaleY(.2);transition:opacity .3s,transform .5s var(--out);transform-origin:12px 12px}
+.playing .go{opacity:0;transform:scale(.5)}.playing .wait{opacity:1;transform:none}
+.player-line{width:clamp(110px,15vw,230px)}
+.player-line span{display:block;font:italic 400 clamp(1.05rem,1rem + .3vw,1.45rem)/1.2 "Fanwood Zay",Georgia,serif;text-shadow:var(--read);white-space:nowrap}
+.player-line svg{width:100%;height:20px;stroke-width:1}
+.player-line path{vector-effect:non-scaling-stroke;opacity:.4}
+.player-line .lit{opacity:1;stroke-dasharray:1;stroke-dashoffset:1}
+.mute{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.mute svg{width:25px;height:25px}
+.mute .cross{opacity:0}.mute .air{transition:opacity .3s}
+.mute.off .cross{opacity:1}.mute.off .air{opacity:0}
+.player input{-webkit-appearance:none;appearance:none;width:clamp(64px,7vw,104px);height:44px;margin:0;background:transparent;cursor:pointer}
+.player input::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,#f0f3ff var(--v,60%),rgba(240,243,255,.36) var(--v,60%))}
+.player input::-moz-range-track{height:1px;background:linear-gradient(90deg,#f0f3ff var(--v,60%),rgba(240,243,255,.36) var(--v,60%))}
+.player input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff,#c3cce8 70%);box-shadow:0 0 12px rgba(214,224,255,.75);transition:transform .4s var(--out)}
+.player input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff,#c3cce8 70%);box-shadow:0 0 12px rgba(214,224,255,.75)}
+.player input:hover::-webkit-slider-thumb{transform:scale(1.25)}
+.player input:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+.moon{position:absolute;left:0;top:0;border-radius:50%;touch-action:pan-y;-webkit-touch-callout:none}
+.moon:focus-visible{outline:1px dashed rgba(240,243,255,.8);outline-offset:14px}
+.whisper{position:absolute;left:0;right:0;top:12%;margin:0;padding:0 var(--inset);text-align:center;pointer-events:none;font:italic 400 clamp(1.3rem,1rem + 1.5vw,2.5rem)/1.2 "Fanwood Zay",Georgia,serif;color:#fff;text-shadow:0 0 26px rgba(4,6,14,.95),var(--read);opacity:0;letter-spacing:.12em;filter:blur(7px);transition:opacity 1.3s,letter-spacing 3.4s var(--out),filter 1.3s}
+.whisper.on{opacity:1;letter-spacing:.01em;filter:none}
+#arrLine.turn{opacity:0;transform:translateY(-8px);transition:opacity .6s,transform .7s}
+.arrival.aside{opacity:0;transition:opacity .5s}
+.arrival.aside *{pointer-events:none!important}
+
+/* who is zay: no window, the lake simply goes dark and answers */
+.profile{position:absolute;inset:0;z-index:3;overflow:auto;display:flex;background:radial-gradient(120% 90% at 50% 46%,rgba(5,8,17,.8),rgba(3,4,9,.96));opacity:0;transition:opacity .9s;font-family:"Fanwood Zay",Georgia,serif;font-style:italic}
+.profile.on{opacity:1}
+.profile-in{margin:auto;padding:var(--inset);width:min(46rem,100%)}
+.profile-name{display:block;width:min(19rem,56vw);margin:0 0 clamp(1.4rem,5vh,3.4rem) -.4rem;overflow:visible;fill:none;stroke:#eef2ff;stroke-width:2.4;filter:drop-shadow(0 0 9px rgba(190,206,255,.6))}
+.profile-name use{stroke-dasharray:1;stroke-dashoffset:1}
+.profile.on .profile-name use{stroke-dashoffset:0;transition:stroke-dashoffset 2.6s .2s cubic-bezier(.5,0,.2,1)}
+.profile.on .profile-name use:nth-child(2){transition-delay:.5s}.profile.on .profile-name use:nth-child(3){transition-delay:.8s}
+.profile dl{margin:0}
+.profile dl div{display:grid;grid-template-columns:minmax(6.4rem,11rem) 1fr;gap:1rem;align-items:baseline;opacity:0;transform:translateY(10px)}
+.profile.on dl div{opacity:1;transform:none;transition:opacity 1s calc(.7s + var(--i)*.22s),transform 1.2s calc(.7s + var(--i)*.22s) var(--out)}
+.profile dt{font-size:clamp(1.05rem,.95rem + .3vw,1.3rem);color:#a9b4d4}
+.profile dd{margin:0;font-size:clamp(1.4rem,1.1rem + 1.1vw,2.3rem);line-height:1.5;color:#f4f6ff}
+.profile p{margin:clamp(1.4rem,5vh,3rem) 0 1rem;font-size:clamp(1.1rem,1rem + .4vw,1.5rem);color:#c9d2ec;opacity:0}
+.profile.on p{opacity:1;transition:opacity 1.4s 1.9s}
+.profile button{min-height:44px;font:560 1rem/1 var(--voice);color:#fff;border-bottom:1px solid rgba(240,243,255,.5)}
+
+button:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+.name-gate:focus-visible{outline:0}
+
+/* 4 ---- loader ---------------------------------------------------------- */
+.loader{position:fixed;inset:0;background:var(--black);transition:opacity 1.1s;pointer-events:none;z-index:3}
+.loader.done{opacity:0}
+.loader use{fill:none;stroke:var(--silver);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));opacity:.7}
+.loader p{position:absolute;left:0;right:0;bottom:calc(var(--inset) + 2.2vh);margin:0;text-align:center;font-size:.94rem;color:var(--ash);font-variant-numeric:tabular-nums}
+
+/* 5 ---- cursor (decoration only: it never receives pointer events) ------- */
+.has-cursor,.has-cursor *{cursor:none!important}
+.cursor{position:fixed;left:0;top:0;z-index:9;pointer-events:none;color:var(--silver);opacity:0;transition:opacity .35s,color .5s}
+.cursor.on{opacity:1}
+.cursor-dot{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:currentColor;will-change:transform}
+.cursor-ring{position:absolute;left:-50px;top:-50px;width:100px;height:100px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.1;will-change:transform}
+.cursor-ring .arcs path{transition:transform .7s var(--out),stroke-width .4s}
+.cursor-ring .arcs{opacity:.75;transition:opacity .4s}
+.cursor-ring .ticks{opacity:0;transform:scale(1.5) rotate(60deg);transition:opacity .4s,transform .8s var(--out)}
+.cursor[data-state=near]{color:#d9ccff}
+.cursor[data-state=near] .arcs path:nth-child(1){transform:translate(5px,-5px)}
+.cursor[data-state=near] .arcs path:nth-child(2){transform:translate(5px,5px)}
+.cursor[data-state=near] .arcs path:nth-child(3){transform:translate(-7px,0)}
+.cursor[data-state=name]{color:#fff}
+.cursor[data-state=name] .arcs path{transform:scale(.62)}
+.cursor[data-state=name] .ticks{opacity:1;transform:none}
+.cursor[data-state=link] .arcs path{transform:scale(1.45);stroke-width:.8}
+.cursor[data-state=down] .arcs path{transform:scale(.34);stroke-width:2.4}
+.cursor[data-state=fall] .arcs{opacity:.25}
+.cursor[data-state=fall] .arcs path{transform:scale(2)}
+
+/* 6 ---- Mode C: atmospheric composition --------------------------------- */
+.atmos{position:fixed;inset:0;overflow:hidden;background:
+    radial-gradient(60% 46% at 74% 22%,rgba(20,28,66,.62),transparent 70%),
+    radial-gradient(52% 40% at 18% 80%,rgba(38,12,62,.5),transparent 72%),var(--black);
+  animation:wake 2.6s 1.1s both}                       /* delay lets JavaScript take over unseen */
+@keyframes wake{from{opacity:0}to{opacity:1}}
+[data-mode=full] .atmos,[data-mode=compat] .atmos{display:none}
+[data-mode=atmos] .atmos{animation-delay:0s}
+.atmos-stars{position:absolute;inset:-12%;background-repeat:repeat}
+.atmos-stars--far{opacity:.6;animation:drift 190s linear infinite;background-size:340px 310px;background-image:
+    radial-gradient(1.2px 1.2px at 34px 61px,#cfd6ff,transparent),radial-gradient(1.4px 1.4px at 188px 20px,#fff,transparent),
+    radial-gradient(1.0px 1.0px at 97px 214px,#aab4e8,transparent),radial-gradient(1.5px 1.5px at 262px 158px,#fff,transparent),
+    radial-gradient(1.0px 1.0px at 301px 268px,#c8c0ff,transparent),radial-gradient(1.2px 1.2px at 141px 122px,#dfe4ff,transparent)}
+.atmos-stars--near{opacity:.85;animation:drift 110s linear infinite reverse;background-size:730px 640px;background-image:
+    radial-gradient(2.2px 2.2px at 120px 90px,#fff,transparent),radial-gradient(1.9px 1.9px at 560px 410px,#d8dcff,transparent),
+    radial-gradient(2.7px 2.7px at 402px 188px,#bfe9f2,transparent),radial-gradient(1.7px 1.7px at 251px 560px,#fff,transparent)}
+@keyframes drift{to{transform:translate3d(6%,-4%,0)}}
+.atmos-fog{position:absolute;inset:-30%;opacity:.55;animation:breathe 34s ease-in-out infinite alternate;
+  background:radial-gradient(40% 22% at 38% 58%,rgba(74,70,130,.3),transparent 70%),radial-gradient(34% 18% at 66% 48%,rgba(30,70,96,.26),transparent 70%)}
+@keyframes breathe{to{transform:translate3d(7%,-3%,0) scale(1.14) rotate(4deg)}}
+.atmos-ring{position:absolute;left:50%;top:45%;width:calc(var(--nw)*1.5);transform:translate(-50%,-50%) rotate(-11deg);overflow:visible;fill:none;stroke:#aeb3d8}
+.atmos-ring ellipse{stroke-width:1.2;stroke-dasharray:.12 .5 .05 .9 .2 1.3;opacity:.55;animation:orbit 90s linear infinite}
+.atmos-ring ellipse:nth-child(2){stroke-dasharray:.06 .8 .15 .4;animation-duration:64s;opacity:.8}
+.atmos-ring ellipse:nth-child(3){animation-duration:130s;opacity:.35}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+.atmos-word{animation:hover 11s ease-in-out infinite alternate}
+@keyframes hover{from{transform:translateY(-.7%)}to{transform:translateY(.9%) rotate(.25deg)}}
+.atmos-face use{fill:url(#metal);stroke:rgba(233,235,244,.34);stroke-width:1.3}
+.atmos-echo{opacity:.26}
+.atmos-echo use{fill:none;stroke:#8f78e0;stroke-width:3}
+.atmos-sweep use{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:.09 .91;animation:trace 9s cubic-bezier(.5,0,.3,1) infinite}
+.atmos-sweep use:nth-child(2){animation-delay:.5s}
+.atmos-sweep use:nth-child(3){animation-delay:1s}
+@keyframes trace{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.9}60%,100%{stroke-dashoffset:-.1;opacity:0}}
+.atmos-glimpse{position:absolute;inset:0;--ex:calc(var(--nx) + var(--nw)*.4839);--ey:calc(var(--ny) + var(--nw)*.1613);
+  clip-path:circle(0 at var(--ex) var(--ey));animation:glimpse 26s 7s cubic-bezier(.7,0,.2,1) infinite}
+.atmos-glimpse svg{width:100%;height:100%;display:block}
+@keyframes glimpse{0%,14%{clip-path:circle(0 at var(--ex) var(--ey))}
+  24%,34%{clip-path:circle(calc(var(--nw)*.086) at var(--ex) var(--ey))}
+  46%,70%{clip-path:circle(150vmax at var(--ex) var(--ey))}
+  84%,100%{clip-path:circle(0 at var(--ex) var(--ey))}}
+.atmos-note{position:absolute;left:0;right:0;bottom:var(--inset);text-align:center;margin:0;font-size:.9rem;color:var(--ash)}
+
+/* 7 ---- small embedded frames ------------------------------------------- */
+@media (max-height:420px){
+  .fall{display:none}
+  .invite{bottom:12px}
+  .arrival p{display:none}
+  .arrival-acts{margin-top:.4rem}
+  .player{margin:.3rem 0 0;gap:.6rem}.play,.play svg{width:36px;height:36px}.player-line svg{height:12px}
+  .profile-name{width:8rem;margin-bottom:.6rem}.profile p{margin:.6rem 0 .3rem}.profile dd{font-size:1.1rem}
+}
+@media (max-width:560px){.player{gap:.55rem}.player input{width:64px}.player-line{width:104px}.settings-bar{gap:1.1rem}#soundText{display:none}}
+@media (max-width:420px){.arrival-acts{gap:0 1.4rem}}
+/* upright frames: the subject stands behind the words, so the ground darkens under them */
+@media (orientation:portrait){
+  html:not([data-dim=cyber]):not([data-dim=origin]) .arrival{isolation:isolate}
+  html:not([data-dim=cyber]):not([data-dim=origin]) .arrival::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--inset));bottom:calc(-1*var(--inset));width:100vw;height:calc(100% + 8.5rem);background:linear-gradient(transparent,rgba(4,5,10,.62) 38%,rgba(4,5,10,.72));opacity:0;transition:opacity 1s}
+  html:not([data-dim=cyber]):not([data-dim=origin]) .arrival.on::before{opacity:1}
+}
+@media (max-width:560px){.orbit{right:calc(var(--inset) + 2px)}.orbit button svg{width:20px;height:20px;margin-right:12px}}
+@media (max-height:420px){.orbit button svg{width:18px;height:18px;margin-right:13px}}
+@media (max-width:420px) and (max-height:300px){.arrival-acts button{padding:.2rem 0;min-height:32px}#btnReturn{font-size:.94rem}}
+
+/* 8 ---- reduced motion --------------------------------------------------- */
+[data-motion=reduced] .fall::after{animation:none;opacity:0}
+[data-motion=reduced] .invite,[data-motion=reduced] .arrival *{transition-duration:.3s;transform:none}
+[data-motion=reduced] .orbit *{transition-duration:.01s}
+[data-motion=reduced] .sound.playing b{animation:none;transform:scaleY(.7)}
+[data-motion=reduced] .profile *,[data-motion=reduced] .player{transition-duration:.3s!important;transition-delay:0s!important}
+[data-motion=reduced] .whisper{letter-spacing:.01em;filter:none;transition-duration:.3s}
+[data-motion=reduced] .atmos *{animation:none}
+@media (prefers-reduced-motion:reduce){
+  html:not([data-motion=full]) .atmos *{animation:none}
+}
